@@ -1,0 +1,40 @@
+name: Run the analysis
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/run.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          pip install -q pandas matplotlib scikit-learn jupytext nbconvert ipykernel python-docx
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libreoffice-writer fonts-crosextra-carlito
+      - name: Run the notebook from start to end
+        run: |
+          jupytext --to ipynb --set-kernel python3 build/notebook.py -o Project_1_Notebook.ipynb
+          jupyter nbconvert --to notebook --execute --inplace Project_1_Notebook.ipynb
+      - name: Report
+        run: |
+          python build/report.py
+          soffice --headless --convert-to pdf Project_1_Report.docx
+      - name: Save the results
+        run: |
+          printf 'data/\n__pycache__/\n' > .gitignore
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Results, charts, notebook and report" || echo "Nothing new"
+          git push
