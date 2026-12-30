@@ -17,6 +17,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Apply a waiting change, if there is one
+        run: |
+          if [ -f build/fix.patch ]; then git apply --unidiff-zero build/fix.patch; rm build/fix.patch; fi
       - name: Install
         run: |
           pip install -q pandas matplotlib scikit-learn jupytext nbconvert ipykernel python-docx
