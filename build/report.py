@@ -127,7 +127,7 @@ picture("04_followers", "Every dot is one Instagram post.", 4.6)
 
 h("6. What changes when the data grows?", 1)
 para("The same work was repeated on larger files. They are copies of the same 2,000 posts, so they test the computer and are not new evidence about Instagram.")
-table(["Rows", "File", "Memory", "Load", "Clean", "Analyse", "Total"], [[f"{r['rows']:,}", f"{r['file_mb']:,.1f} MB", f"{r['memory_mb']:,.0f} MB"] + [f"{r[k]:.2f} s" for k in ("load_s", "clean_s", "analyse_s", "total_s")] for r in R["scale"]],
+table(["Rows", "File", "Memory", "Load", "Clean", "Analyse", "Total"], [[f"{r['rows']:,}", f"{r['file_mb']:,.1f} MB", f"{r['memory_mb']:,.0f} MB"] + [f"{r[k]:.3f} s" for k in ("load_s", "clean_s", "analyse_s", "total_s")] for r in R["scale"]],
       [1.05, 0.95, 0.95, 0.8, 0.8, 0.85, 0.85])
 share = (big["load_s"] + big["clean_s"]) / big["total_s"]
 para(f"Pandas did not fail at 2 million rows. Loading and cleaning took {share:.0%} of the time, and the table needed {big['memory_mb'] / big['file_mb']:.1f} times as much memory as the file.")

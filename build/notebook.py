@@ -114,7 +114,7 @@ plt.show()
 
 # %%
 insta["size"] = pd.qcut(insta["followers_count"], 4, labels=["Smallest", "Small", "Large", "Largest"])
-insta["time"] = pd.cut(insta["timestamp"].dt.hour, [-1, 5, 11, 17, 23], labels=["0-6 h", "6-12 h", "12-18 h", "18-24 h"])
+insta["time"] = pd.cut(insta["timestamp"].dt.hour, [-1, 5, 11, 17, 23], labels=["0-6", "6-12", "12-18", "18-24"])
 insta["day"] = pd.Categorical(insta["timestamp"].dt.day_name().str[:3], ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], ordered=True)
 
 
